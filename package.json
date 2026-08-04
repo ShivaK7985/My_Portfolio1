@@ -1,0 +1,13 @@
+{
+  "name": "shivansh-khanna-portfolio",
+  "version": "1.0.0",
+  "description": "RF & Antenna Design Portfolio for Shivansh Khanna",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "vite": "^5.0.0"
+  }
+}

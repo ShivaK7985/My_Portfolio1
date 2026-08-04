@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Design & Simulation of 50 Ω Microstrip Line — Shivansh Khanna</title>
+  <meta name="description" content="Detailed project study on the design, simulation, and analysis of a 50 Ω characteristic impedance microstrip transmission line using CST Studio Suite." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    /* ── Project Detail Page Specific Styles ── */
+    .project-hero {
+      padding: calc(var(--nav-height) + 3rem) 0 3rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .project-hero__back {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-bottom: 2rem;
+      transition: color var(--transition);
+    }
+
+    .project-hero__back:hover {
+      color: var(--text-primary);
+    }
+
+    .project-hero__title {
+      font-family: var(--font-heading);
+      font-size: clamp(1.75rem, 4vw, 2.75rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      margin-bottom: 0.75rem;
+    }
+
+    .project-hero__tagline {
+      font-size: 1.125rem;
+      color: var(--text-secondary);
+      max-width: 40rem;
+      line-height: 1.6;
+      margin-bottom: 1.5rem;
+    }
+
+    .project-hero__tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .project-hero__cover {
+      margin-top: 2.5rem;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+    }
+
+    .project-hero__cover img {
+      width: 100%;
+      display: block;
+    }
+
+    /* Content sections */
+    .project-section {
+      padding: 4rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .project-section:last-of-type {
+      border-bottom: none;
+    }
+
+    .project-section__label {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+    }
+
+    .project-section__title {
+      font-family: var(--font-heading);
+      font-size: clamp(1.25rem, 3vw, 1.75rem);
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      margin-bottom: 1.5rem;
+    }
+
+    .project-text {
+      font-size: 1rem;
+      color: var(--text-secondary);
+      line-height: 1.85;
+      max-width: 48rem;
+    }
+
+    .project-text p + p {
+      margin-top: 1rem;
+    }
+
+    .project-text ul {
+      list-style: none;
+      margin-top: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .project-text ul li {
+      position: relative;
+      padding-left: 1.25rem;
+      line-height: 1.7;
+    }
+
+    .project-text ul li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0.6rem;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    /* Formula box */
+    .formula-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1.5rem 2rem;
+      margin: 1.5rem 0;
+      font-family: 'Space Grotesk', monospace;
+      font-size: 1rem;
+      color: var(--text-primary);
+      overflow-x: auto;
+    }
+
+    .formula-box .formula-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+      margin-bottom: 0.75rem;
+      display: block;
+    }
+
+    /* Results gallery */
+    .results-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+      margin-top: 1.5rem;
+    }
+
+    .result-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+
+    .result-item:hover {
+      border-color: var(--border-accent);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.06);
+    }
+
+    .result-item img {
+      width: 100%;
+      display: block;
+    }
+
+    .result-item__caption {
+      padding: 1rem 1.5rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .result-item__title {
+      font-family: var(--font-heading);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      margin-bottom: 0.35rem;
+    }
+
+    .result-item__desc {
+      font-size: 0.8125rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    /* Design parameters table */
+    .params-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 1.5rem;
+      font-size: 0.9375rem;
+    }
+
+    .params-table th,
+    .params-table td {
+      text-align: left;
+      padding: 0.875rem 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .params-table th {
+      font-weight: 600;
+      color: var(--text-primary);
+      background: var(--bg-surface);
+      font-size: 0.8125rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .params-table td {
+      color: var(--text-secondary);
+    }
+
+    .params-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Back to portfolio link in footer */
+    .project-footer {
+      padding: 3rem 0;
+      text-align: center;
+    }
+
+    @media (max-width: 768px) {
+      .project-section {
+        padding: 3rem 0;
+      }
+
+      .formula-box {
+        padding: 1rem 1.25rem;
+        font-size: 0.875rem;
+      }
+
+      .params-table th,
+      .params-table td {
+        padding: 0.625rem 0.75rem;
+        font-size: 0.8125rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ═══════════════ NAVIGATION ═══════════════ -->
+  <header class="navbar" id="navbar">
+    <div class="navbar__inner">
+      <a href="index.html" class="navbar__brand">SK<span class="brand-dot">.</span></a>
+      <nav class="navbar__links" id="navLinks">
+        <a href="index.html#about" class="nav-link">About</a>
+        <a href="index.html#works" class="nav-link">Selected Works</a>
+        <a href="index.html#experience" class="nav-link">Experience</a>
+        <a href="index.html#activities" class="nav-link">Activities</a>
+        <a href="index.html#achievements" class="nav-link">Achievements</a>
+        <a href="index.html#contact" class="nav-link">Contact</a>
+      </nav>
+      <a href="https://drive.google.com/drive/folders/12ZV4p2s_qCxmDixF6X9loHOYwlspe9ma?usp=sharing" target="_blank" rel="noopener noreferrer" class="btn btn--sm btn--accent navbar__cta">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+        Resume
+      </a>
+      <button class="hamburger" id="hamburger" aria-label="Toggle navigation menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ═══════════════ PROJECT HERO ═══════════════ -->
+  <section class="project-hero">
+    <div class="container">
+      <a href="index.html#works" class="project-hero__back">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        Back to Selected Works
+      </a>
+      <h1 class="project-hero__title">Design and Simulation of 50&nbsp;Ω Microstrip Line</h1>
+      <p class="project-hero__tagline">Foundational transmission line design optimized for impedance matching and minimal signal reflection across high-frequency RF circuits.</p>
+      <div class="project-hero__tags">
+        <span class="tag">Microstrip Line</span>
+        <span class="tag">Impedance Matching (50Ω)</span>
+        <span class="tag">RF Design</span>
+        <span class="tag">PCB Geometry</span>
+        <span class="tag">CST Studio Suite</span>
+      </div>
+      <div class="project-hero__cover">
+        <img src="image folder/microstrip.png" alt="3D model of a 50 Ω Microstrip Line in CST Studio Suite" />
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ OVERVIEW ═══════════════ -->
+  <section class="project-section">
+    <div class="container">
+      <span class="project-section__label">Overview</span>
+      <h2 class="project-section__title">Project Objective</h2>
+      <div class="project-text">
+        <p>The objective of this project was to design and simulate a <strong>50&nbsp;Ω characteristic impedance microstrip transmission line</strong> to ensure maximum power transfer and minimal signal attenuation across high-frequency RF circuits. Microstrip lines serve as the fundamental building blocks of planar RF and microwave circuits, forming interconnections in PCBs, feeding networks for antennas, and impedance matching networks.</p>
+        <p>The design was carried out using <strong>CST Studio Suite</strong>, a full-wave 3D electromagnetic simulation software widely used in industry for modeling high-frequency structures. The simulation campaign covered time-domain and frequency-domain analyses including S-parameters, VSWR, Y-parameters, field energy decay, and time-domain signal propagation.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ THEORY ═══════════════ -->
+  <section class="project-section">
+    <div class="container">
+      <span class="project-section__label">Theory</span>
+      <h2 class="project-section__title">Microstrip Transmission Line Fundamentals</h2>
+      <div class="project-text">
+        <p>A microstrip line is a type of planar transmission line consisting of a conducting strip separated from a ground plane by a dielectric substrate. It is the most widely used transmission line in printed circuit board (PCB) technology for RF and microwave applications due to its ease of fabrication, low cost, and compatibility with surface-mount components.</p>
+
+        <p>The <strong>characteristic impedance (Z₀)</strong> of a microstrip line is determined by the ratio of the strip width (W) to the substrate height (h), and the dielectric constant (εᵣ) of the substrate material. For a 50&nbsp;Ω design, these parameters must be carefully calculated to achieve the target impedance.</p>
+
+        <div class="formula-box">
+          <span class="formula-label">Characteristic Impedance — Narrow Strip (W/h ≤ 1)</span>
+          Z₀ = (60 / √εₑ) × ln(8h/W + W/4h)
+        </div>
+
+        <div class="formula-box">
+          <span class="formula-label">Characteristic Impedance — Wide Strip (W/h ≥ 1)</span>
+          Z₀ = (120π) / [√εₑ × (W/h + 1.393 + 0.667 × ln(W/h + 1.444))]
+        </div>
+
+        <div class="formula-box">
+          <span class="formula-label">Effective Dielectric Constant</span>
+          εₑ = (εᵣ + 1)/2 + (εᵣ − 1)/2 × [1 / √(1 + 12h/W)]
+        </div>
+
+        <p>Key design considerations for a 50&nbsp;Ω microstrip line include:</p>
+        <ul>
+          <li><strong>Substrate Selection:</strong> The dielectric constant (εᵣ) and loss tangent (tan δ) of the substrate material directly influence impedance, signal velocity, and losses. Common substrates include FR-4 (εᵣ ≈ 4.3), Rogers RT/duroid (εᵣ ≈ 2.2–10.2), and alumina (εᵣ ≈ 9.8).</li>
+          <li><strong>Strip Width Calculation:</strong> For a given substrate height and dielectric constant, the strip width is computed to achieve exactly 50&nbsp;Ω characteristic impedance using closed-form expressions or numerical solvers.</li>
+          <li><strong>Dispersion Effects:</strong> At higher frequencies, the effective dielectric constant becomes frequency-dependent, causing dispersion. Full-wave simulation tools like CST account for these effects inherently.</li>
+          <li><strong>Conductor and Dielectric Losses:</strong> Ohmic losses in the metal strip and dielectric losses in the substrate contribute to signal attenuation, characterized by the attenuation constant α (dB/m).</li>
+          <li><strong>Impedance Matching:</strong> A 50&nbsp;Ω line is the standard reference impedance for most RF systems, ensuring maximum power transfer when connected to 50&nbsp;Ω source and load impedances — minimizing reflections and achieving S₁₁ ≪ −20 dB.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ DESIGN PARAMETERS ═══════════════ -->
+  <section class="project-section">
+    <div class="container">
+      <span class="project-section__label">Design</span>
+      <h2 class="project-section__title">Design Parameters</h2>
+      <div class="project-text">
+        <p>The following parameters were used to design the 50&nbsp;Ω microstrip line in CST Studio Suite. The substrate and strip geometry were optimized to achieve a characteristic impedance of 50&nbsp;Ω across the 3–5 GHz operating band.</p>
+      </div>
+      <table class="params-table">
+        <thead>
+          <tr>
+            <th>Parameter</th>
+            <th>Value</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Target Impedance (Z₀)</td><td>50 Ω</td></tr>
+          <tr><td>Operating Frequency Band</td><td>3 – 5 GHz</td></tr>
+          <tr><td>Substrate Material</td><td>FR-4</td></tr>
+          <tr><td>Dielectric Constant (εᵣ)</td><td>4.3</td></tr>
+          <tr><td>Substrate Height (h)</td><td>1.6 mm</td></tr>
+          <tr><td>Conductor Thickness (t)</td><td>0.035 mm (1 oz copper)</td></tr>
+          <tr><td>Loss Tangent (tan δ)</td><td>0.025</td></tr>
+          <tr><td>Simulation Solver</td><td>CST Time-Domain Solver (Transient)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ═══════════════ SIMULATION RESULTS ═══════════════ -->
+  <section class="project-section">
+    <div class="container">
+      <span class="project-section__label">Results</span>
+      <h2 class="project-section__title">Simulation Results &amp; Analysis</h2>
+      <div class="project-text">
+        <p>The following simulation results were obtained from the CST Studio Suite time-domain solver, validating that the designed microstrip line achieves a near-ideal 50&nbsp;Ω characteristic impedance with excellent impedance matching, minimal reflection, and efficient power transfer across the 3–5 GHz band.</p>
+      </div>
+
+      <div class="results-grid">
+
+        <div class="result-item">
+          <img src="image folder/ms_s_parameters.png" alt="S-Parameters (Magnitude) of 50 Ω Microstrip Line" />
+          <div class="result-item__caption">
+            <h3 class="result-item__title">S-Parameters (Magnitude)</h3>
+            <p class="result-item__desc">The S-parameter plot confirms near-ideal transmission line behavior. S₂₁ (insertion loss) approaches 0 dB across the entire band, indicating minimal signal loss. S₁₁ (return loss) remains below −35 dB, demonstrating excellent impedance matching with negligible reflections. The overlapping S₁₂ and S₂₁ curves verify the reciprocity of the passive structure.</p>
+          </div>
+        </div>
+
+        <div class="result-item">
+          <img src="image folder/ms_vswr.png" alt="Voltage Standing Wave Ratio (VSWR) of 50 Ω Microstrip Line" />
+          <div class="result-item__caption">
+            <h3 class="result-item__title">Voltage Standing Wave Ratio (VSWR)</h3>
+            <p class="result-item__desc">The VSWR remains exceptionally close to 1.0 (ideal match) across the 3–5 GHz range, peaking at only ~1.016 near 4 GHz. A VSWR &lt; 1.5 is generally considered acceptable; values near 1.0 indicate virtually zero reflected power, confirming the precise 50 Ω impedance match at both ports.</p>
+          </div>
+        </div>
+
+        <div class="result-item">
+          <img src="image folder/ms_time_signals.png" alt="Time-Domain Signals of 50 Ω Microstrip Line" />
+          <div class="result-item__caption">
+            <h3 class="result-item__title">Time-Domain Signals</h3>
+            <p class="result-item__desc">The time-domain signal plot shows the input Gaussian pulse (i1, red) propagating through the microstrip line. The output signal at port 2 (o2,1, blue) shows a clear time delay corresponding to the electrical length of the line, while the reflected signal at port 1 (o1,1, green) is near-zero, confirming negligible impedance mismatch.</p>
+          </div>
+        </div>
+
+        <div class="result-item">
+          <img src="image folder/ms_field_energy.png" alt="Field Energy (Magnitude) Decay Over Time" />
+          <div class="result-item__caption">
+            <h3 class="result-item__title">Field Energy (Magnitude)</h3>
+            <p class="result-item__desc">The field energy plot shows the electromagnetic energy stored in the simulation volume over time. Energy rises as the excitation pulse propagates through the structure, peaks near 2 ns, and then decays as energy exits through the ports. The smooth decay to below −60 dB confirms that the simulation converged properly with no trapped resonant energy.</p>
+          </div>
+        </div>
+
+        <div class="result-item">
+          <img src="image folder/ms_y_parameters.png" alt="Y-Parameters (Magnitude) of 50 Ω Microstrip Line" />
+          <div class="result-item__caption">
+            <h3 class="result-item__title">Y-Parameters (Magnitude)</h3>
+            <p class="result-item__desc">The Y-parameter (admittance) plot shows resonance peaks at approximately 3.7 GHz and 4.95 GHz, corresponding to half-wavelength resonances of the microstrip line. The sharp peaks in Y₂₂ and Y₁₁ at these frequencies indicate constructive standing wave patterns, which are characteristic of a transmission line whose length is a multiple of λ/2 at those frequencies.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ CONCLUSION ═══════════════ -->
+  <section class="project-section">
+    <div class="container">
+      <span class="project-section__label">Conclusion</span>
+      <h2 class="project-section__title">Key Takeaways</h2>
+      <div class="project-text">
+        <ul>
+          <li>The designed microstrip line achieves a <strong>characteristic impedance of 50&nbsp;Ω</strong> with S₁₁ below −35 dB and VSWR near 1.0 across the 3–5 GHz band.</li>
+          <li>The time-domain analysis confirms clean pulse propagation with negligible reflected signal energy.</li>
+          <li>S-parameter results validate <strong>near-lossless transmission</strong> (S₂₁ ≈ 0 dB) and reciprocal port behavior.</li>
+          <li>The field energy decay profile confirms proper simulation convergence and no parasitic resonances in the structure.</li>
+          <li>Y-parameter resonance peaks align with theoretical predictions for half-wavelength standing wave conditions.</li>
+          <li>This design serves as a validated <strong>foundational building block</strong> for more complex planar RF circuits including filter networks, power dividers, and antenna feed structures.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ FOOTER ═══════════════ -->
+  <div class="project-footer">
+    <div class="container">
+      <a href="index.html#works" class="btn btn--outline">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        Back to All Projects
+      </a>
+    </div>
+  </div>
+
+  <footer class="footer" id="contact">
+    <div class="container">
+      <div class="footer__content" style="margin-bottom: 2.5rem; text-align: center;">
+        <p style="font-size: 0.9375rem; color: var(--text-muted); margin-bottom: 1rem;">Get in touch for RF engineering queries or project collaborations</p>
+        <a href="mailto:arti9453k@gmail.com" class="btn btn--outline">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+          arti9453k@gmail.com
+        </a>
+      </div>
+      <div class="footer__bottom">
+        <p>&copy; 2026 Shivansh Khanna | Designed &amp; Developed with Precision.</p>
+        <button class="back-to-top" id="backToTop" aria-label="Back to top">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Minimal JS for project detail page
+    (function () {
+      'use strict';
+      const navbar = document.getElementById('navbar');
+      const hamburger = document.getElementById('hamburger');
+      const navLinks = document.getElementById('navLinks');
+      const backToTop = document.getElementById('backToTop');
+
+      const overlay = document.createElement('div');
+      overlay.classList.add('nav-overlay');
+      document.body.appendChild(overlay);
+
+      function toggleMenu() {
+        const isOpen = hamburger.classList.toggle('open');
+        navLinks.classList.toggle('open', isOpen);
+        overlay.classList.toggle('active', isOpen);
+        document.body.style.overflow = isOpen ? 'hidden' : '';
+      }
+      function closeMenu() {
+        hamburger.classList.remove('open');
+        navLinks.classList.remove('open');
+        overlay.classList.remove('active');
+        document.body.style.overflow = '';
+      }
+      hamburger.addEventListener('click', toggleMenu);
+      overlay.addEventListener('click', closeMenu);
+      navLinks.querySelectorAll('.nav-link').forEach(l => l.addEventListener('click', closeMenu));
+
+      window.addEventListener('scroll', () => {
+        navbar.classList.toggle('scrolled', window.scrollY > 50);
+      });
+
+      if (backToTop) {
+        backToTop.addEventListener('click', () => {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

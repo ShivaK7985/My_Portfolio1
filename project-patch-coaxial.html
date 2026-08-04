@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Microstrip Patch Antenna with Coaxial Feeding (5 GHz) — Shivansh Khanna</title>
+  <meta name="description" content="Detailed project study on the design, simulation, and analysis of a probe-fed microstrip patch antenna for the 5 GHz band using CST Studio Suite." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    /* ── Project Detail Page Specific Styles ── */
+    .project-hero {
+      padding: calc(var(--nav-height) + 3rem) 0 3rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .project-hero__back {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-bottom: 2rem;
+      transition: color var(--transition);
+    }
+
+    .project-hero__back:hover {
+      color: var(--text-primary);
+    }
+
+    .project-hero__title {
+      font-family: var(--font-heading);
+      font-size: clamp(1.75rem, 4vw, 2.75rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      margin-bottom: 0.75rem;
+    }
+
+    .project-hero__tagline {
+      font-size: 1.125rem;
+      color: var(--text-secondary);
+      max-width: 40rem;
+      line-height: 1.6;
+      margin-bottom: 1.5rem;
+    }
+
+    .project-hero__tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .project-hero__cover {
+      margin-top: 2.5rem;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+    }
+
+    .project-hero__cover img {
+      width: 100%;
+      display: block;
+    }
+
+    /* Content sections */
+    .project-section {
+      padding: 4rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .project-section__label {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+    }
+
+    .project-section__title {
+      font-family: var(--font-heading);
+      font-size: clamp(1.25rem, 3vw, 1.75rem);
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      margin-bottom: 1.5rem;
+    }
+
+    .project-text {
+      font-size: 1rem;
+      color: var(--text-secondary);
+      line-height: 1.85;
+      max-width: 48rem;
+    }
+
+    .project-text p + p {
+      margin-top: 1rem;
+    }
+
+    .project-text ul {
+      list-style: none;
+      margin-top: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .project-text ul li {
+      position: relative;
+      padding-left: 1.25rem;
+      line-height: 1.7;
+    }
+
+    .project-text ul li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0.6rem;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    /* Formula box */
+    .formula-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1.5rem 2rem;
+      margin: 1.5rem 0;
+      font-family: 'Space Grotesk', monospace;
+      font-size: 1rem;
+      color: var(--text-primary);
+      overflow-x: auto;
+    }
+
+    .formula-box .formula-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+      margin-bottom: 0.75rem;
+      display: block;
+    }
+
+    /* Results gallery */
+    .results-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+      margin-top: 1.5rem;
+    }
+
+    .result-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+
+    .result-item:hover {
+      border-color: var(--border-accent);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.06);
+    }
+
+    .result-item img {
+      width: 100%;
+      display: block;
+    }
+
+    .result-item__caption {
+      padding: 1rem 1.5rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .result-item__title {
+      font-family: var(--font-heading);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      margin-bottom: 0.35rem;
+    }
+
+    .result-item__desc {
+      font-size: 0.8125rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    /* Design parameters table */
+    .params-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 1.5rem;
+      font-size: 0.9375rem;
+    }
+
+    .params-table th,
+    .params-table td {
+      text-align: left;
+      padding: 0.875rem 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .params-table th {
+      font-weight: 600;
+      color: var(--text-primary);
+      background: var(--bg-surface);
+      font-size: 0.8125rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .params-table td {
+      color: var(--text-secondary);
+    }
+
+    .params-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Back to portfolio link in footer */
+    .project-footer {
+      padding: 3rem 0;
+      text-align: center;
+    }
+
+    @media (max-width: 768px) {
+      .project-section {
+        padding: 3rem 0;
+      }
+
+      .formula-box {
+        padding: 1rem 1.25rem;
+        font-size: 0.875rem;
+      }
+
+      .params-table th,
+      .params-table td {
+        padding: 0.625rem 0.75rem;
+        font-size: 0.8125rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ═══════════════ NAVIGATION ═══════════════ -->
+  <header class="navbar" id="navbar">
+    <div class="navbar__inner">
+      <a href="index.html" class="navbar__brand">SK<span class="brand-dot">.</span></a>
+      <nav class="navbar__links" id="navLinks">
+        <a href="index.html#about" class="nav-link">About</a>
+        <a href="index.html#works" class="nav-link">Selected Works</a>
+        <a href="index.html#experience" class="nav-link">Experience</a>
+        <a href="index.html#activities" class="nav-link">Activities</a>
+        <a href="index.html#achievements" class="nav-link">Achievements</a>
+        <a href="index.html#contact" class="nav-link">Contact</a>
+      </nav>
+      <a href="https://drive.google.com/drive/folders/12ZV4p2s_qCxmDixF6X9loHOYwlspe9ma?usp=sharing" target="_blank" rel="noopener noreferrer" class="btn btn--sm btn--accent navbar__cta">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+        Resume
+      </a>
+      <button class="hamburger" id="hamburger" aria-label="Toggle navigation menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ═══════════════ PROJECT HERO ═══════════════ -->
+  <section class="project-hero">
+    <div class="container">
+      <a href="index.html#works" class="project-hero__back">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        Back to Selected Works
+      </a>
+      <h1 class="project-hero__title">Microstrip Patch Antenna with Coaxial Feeding (5&nbsp;GHz)</h1>
+      <p class="project-hero__tagline">Probe-fed planar patch antenna optimized for sub-6 GHz 5G / Wi-Fi 6 wireless communications operating at 4.9 GHz.</p>
+      <div class="project-hero__tags">
+        <span class="tag">Patch Antenna</span>
+        <span class="tag">Coaxial Feed</span>
+        <span class="tag">Probe Feeding</span>
+        <span class="tag">Wi-Fi 6 / 5G</span>
+        <span class="tag">CST Studio Suite</span>
+      </div>
+      <div class="project-hero__cover">
+        <img src="image folder/patch_coaxial.png" alt="3D model of Coaxial Feed Patch Antenna in CST Studio Suite" />
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ OVERVIEW ═══════════════ -->
+  <section class="project-section">
+    <div class="container">
+      <span class="project-section__label">Overview</span>
+      <h2 class="project-section__title">Project Objective</h2>
+      <div class="project-text">
+        <p>The objective of this project was to design, model, and analyze a <strong>probe-fed (coaxial feeding) microstrip patch antenna</strong> tuned for high-performance sub-6 GHz wireless applications (such as 5G and Wi-Fi 6 bands) with a resonant frequency of <strong>4.9 GHz</strong>. Probe feeding is a popular non-coplanar feed technique where the inner conductor of a coaxial line passes through the ground plane and substrate, making direct contact with the radiating patch.</p>
+        <p>Using <strong>CST Studio Suite</strong>, the antenna was modeled with a feed location optimized to match the patch impedance to a 50 Ω coaxial probe. Full-wave electromagnetic simulation was performed to evaluate S-parameters ($S_{11}$), time-domain signal propagation, transient field energy decay, and input/dissipated power distribution.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ THEORY ═══════════════ -->
+  <section class="project-section">
+    <div class="container">
+      <span class="project-section__label">Theory</span>
+      <h2 class="project-section__title">Coaxial Feeding Mechanics &amp; Impedance Matching</h2>
+      <div class="project-text">
+        <p>In coaxial feeding, a coaxial connector is mounted on the back of the ground plane. The outer conductor of the connector is connected to the ground plane, and the inner conductor (probe) passes through a circular opening in the ground plane and substrate, soldering onto the patch surface.</p>
+
+        <p>The input impedance of the patch antenna varies along its length. By moving the probe feed location ($x_p, y_p$) closer to the center of the patch, the input resistance can be adjusted from its peak value at the edge down to 0 Ω at the patch center. This enables straightforward matching to a 50 Ω coaxial line without modifying the patch borders.</p>
+
+        <div class="formula-box">
+          <span class="formula-label">Input Impedance vs. Feed Position</span>
+          Zᵢₙ(xₚ) ≈ Zᵢₙ(0) × cos²(π × xₚ / L)
+        </div>
+
+        <p>Where $Z_{\text{in}}(0)$ is the edge input impedance and $x_p$ is the distance of the feed probe from the edge. The resonant dimensions of the patch (Length $L$ and Width $W$) are computed based on the target resonant frequency ($f_r$) and substrate height ($h$). At higher frequencies like 5 GHz, dimensions are substantially smaller than at 2.4 GHz, which reduces footprint but increases alignment sensitivity.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ DESIGN PARAMETERS ═══════════════ -->
+  <section class="project-section">
+    <div class="container">
+      <span class="project-section__label">Design</span>
+      <h2 class="project-section__title">Antenna Design Parameters</h2>
+      <div class="project-text">
+        <p>The optimized layout dimensions of the 5 GHz probe-fed patch antenna simulated in CST are listed below. A standard FR-4 substrate with a thickness of 1.6 mm was utilized.</p>
+      </div>
+      <table class="params-table">
+        <thead>
+          <tr>
+            <th>Parameter</th>
+            <th>Value / Dimension</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Target Resonant Frequency ($f_r$)</td><td>4.9 GHz</td></tr>
+          <tr><td>Substrate Material</td><td>FR-4 (Lossy)</td></tr>
+          <tr><td>Dielectric Constant ($\varepsilon_r$)</td><td>4.3</td></tr>
+          <tr><td>Substrate Thickness ($h$)</td><td>1.6 mm</td></tr>
+          <tr><td>Patch Width ($W$)</td><td>~19.0 mm</td></tr>
+          <tr><td>Patch Length ($L$)</td><td>~14.5 mm</td></tr>
+          <tr><td>Coaxial Probe Location ($x_p$)</td><td>~4.5 mm from the edge (resonant center)</td></tr>
+          <tr><td>Coaxial Inner Conductor Radius</td><td>0.6 mm</td></tr>
+          <tr><td>Coaxial Outer Conductor Radius</td><td>2.0 mm</td></tr>
+          <tr><td>Simulation Solver</td><td>CST Transient Solver</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ═══════════════ SIMULATION RESULTS ═══════════════ -->
+  <section class="project-section">
+    <div class="container">
+      <span class="project-section__label">Results</span>
+      <h2 class="project-section__title">Simulation Results &amp; Analysis</h2>
+      <div class="project-text">
+        <p>Simulations validate the electrical behavior and matching of the coaxial probe feed. Detailed analyses of transient signals, reflection coefficient, and power flow follow below.</p>
+      </div>
+
+      <div class="results-grid">
+
+        <div class="result-item">
+          <img src="image folder/coax_structure.png" alt="3D Close-up of Coaxial Probe Feed from Ground Plane" />
+          <div class="result-item__caption">
+            <h3 class="result-item__title">Coaxial Feed Structure (CST 3D View)</h3>
+            <p class="result-item__desc">This 3D view shows the back ground plane of the antenna and the coaxial connector model. The central metallic probe (inner conductor) penetrates through the substrate to inject the RF signal, while the outer shield ground shielding terminates on the ground plane, presenting a clean transition.</p>
+          </div>
+        </div>
+
+        <div class="result-item">
+          <img src="image folder/coax_s_parameters.png" alt="S-Parameters (Magnitude) of Coaxial Feed Patch Antenna" />
+          <div class="result-item__caption">
+            <h3 class="result-item__title">S-Parameters (Magnitude) - S₁₁</h3>
+            <p class="result-item__desc">The S₁₁ reflection curve shows a sharp dip peaking at <strong>4.9 GHz</strong> with a return loss of <strong>−28.1 dB</strong>. This confirms that the feed point was successfully placed at the exact 50 Ω point on the resonant patch surface, ensuring minimal power reflections at the operating frequency.</p>
+          </div>
+        </div>
+
+        <div class="result-item">
+          <img src="image folder/coax_time_signals.png" alt="Time-Domain Signals of Coaxial Feed Patch Antenna" />
+          <div class="result-item__caption">
+            <h3 class="result-item__title">Time-Domain Port Signals</h3>
+            <p class="result-item__desc">The time-domain graph shows the input pulse (i1, red) and the reflected wave (o1,1, green) returning to the port. Because the probe impedance matches the patch cavity, the peak amplitude of the reflected signal is kept small (~0.4 relative to 1.0 input) and rapidly decays as energy resides in the radiating cavity.</p>
+          </div>
+        </div>
+
+        <div class="result-item">
+          <img src="image folder/coax_power.png" alt="Power Distribution (Real Part) in Watts" />
+          <div class="result-item__caption">
+            <h3 class="result-item__title">Power Distribution &amp; Loss Profiling</h3>
+            <p class="result-item__desc">The power analysis shows how stimulated energy (black) is distributed. The power accepted (orange) peaks at 0.5 W (the full input level) near 4.9 GHz. Crucially, the power radiated (brown curve) peaks at <strong>0.3 W</strong>. Power loss in dielectrics (red) peaks around 0.15 W, indicating typical substrate losses of FR-4 at high frequencies, while loss in metals (green) is close to zero.</p>
+          </div>
+        </div>
+
+        <div class="result-item">
+          <img src="image folder/coax_field_energy.png" alt="Field Energy (Magnitude) Decay Over Time" />
+          <div class="result-item__caption">
+            <h3 class="result-item__title">Transient Field Energy Decay</h3>
+            <p class="result-item__desc">The field energy stored in the simulation volume increases as the excitation pulse enters the cavity, peaking around 2.0 ns. It then decays smoothly down to below <strong>−40 dB</strong> by 4.5 ns, indicating that the electromagnetic energy has safely radiated or dissipated. The steady decay profile confirms excellent numerical convergence of the transient solver.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ CONCLUSION ═══════════════ -->
+  <section class="project-section">
+    <div class="container">
+      <span class="project-section__label">Conclusion</span>
+      <h2 class="project-section__title">Key Takeaways</h2>
+      <div class="project-text">
+        <ul>
+          <li>Designed and modeled a probe-fed microstrip patch antenna resonant at <strong>4.9 GHz</strong> (sub-6 GHz band).</li>
+          <li>Optimized probe positioning resulted in an S₁₁ return loss of <strong>−28.1 dB</strong>, indicating excellent impedance matching.</li>
+          <li>Transient analysis shows smooth field decay and reliable convergence, validating the simulation model.</li>
+          <li>Power analysis indicates that 0.3 W of the accepted 0.5 W power is radiated, highlighting the radiation mechanism of the probe-fed design.</li>
+          <li>The compact dimensions at 4.9 GHz ($\approx 19 \times 14.5\text{ mm}$) make this configuration highly suitable for space-constrained integration in Wi-Fi 6 or 5G transceivers.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ FOOTER ═══════════════ -->
+  <div class="project-footer">
+    <div class="container">
+      <a href="index.html#works" class="btn btn--outline">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        Back to All Projects
+      </a>
+    </div>
+  </div>
+
+  <footer class="footer" id="contact">
+    <div class="container">
+      <div class="footer__content" style="margin-bottom: 2.5rem; text-align: center;">
+        <p style="font-size: 0.9375rem; color: var(--text-muted); margin-bottom: 1rem;">Get in touch for RF engineering queries or project collaborations</p>
+        <a href="mailto:arti9453k@gmail.com" class="btn btn--outline">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+          arti9453k@gmail.com
+        </a>
+      </div>
+      <div class="footer__bottom">
+        <p>&copy; 2026 Shivansh Khanna | Designed &amp; Developed with Precision.</p>
+        <button class="back-to-top" id="backToTop" aria-label="Back to top">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Minimal JS for project detail page
+    (function () {
+      'use strict';
+      const navbar = document.getElementById('navbar');
+      const hamburger = document.getElementById('hamburger');
+      const navLinks = document.getElementById('navLinks');
+      const backToTop = document.getElementById('backToTop');
+
+      const overlay = document.createElement('div');
+      overlay.classList.add('nav-overlay');
+      document.body.appendChild(overlay);
+
+      function toggleMenu() {
+        const isOpen = hamburger.classList.toggle('open');
+        navLinks.classList.toggle('open', isOpen);
+        overlay.classList.toggle('active', isOpen);
+        document.body.style.overflow = isOpen ? 'hidden' : '';
+      }
+      function closeMenu() {
+        hamburger.classList.remove('open');
+        navLinks.classList.remove('open');
+        overlay.classList.remove('active');
+        document.body.style.overflow = '';
+      }
+      hamburger.addEventListener('click', toggleMenu);
+      overlay.addEventListener('click', closeMenu);
+      navLinks.querySelectorAll('.nav-link').forEach(l => l.addEventListener('click', closeMenu));
+
+      window.addEventListener('scroll', () => {
+        navbar.classList.toggle('scrolled', window.scrollY > 50);
+      });
+
+      if (backToTop) {
+        backToTop.addEventListener('click', () => {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

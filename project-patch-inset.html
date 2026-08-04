@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Microstrip Patch Antenna with Inset Feed Line — Shivansh Khanna</title>
+  <meta name="description" content="Detailed project study on the design, simulation, and analysis of a microstrip patch antenna with inset feed line matching using CST Studio Suite." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    /* ── Project Detail Page Specific Styles ── */
+    .project-hero {
+      padding: calc(var(--nav-height) + 3rem) 0 3rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .project-hero__back {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-bottom: 2rem;
+      transition: color var(--transition);
+    }
+
+    .project-hero__back:hover {
+      color: var(--text-primary);
+    }
+
+    .project-hero__title {
+      font-family: var(--font-heading);
+      font-size: clamp(1.75rem, 4vw, 2.75rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      margin-bottom: 0.75rem;
+    }
+
+    .project-hero__tagline {
+      font-size: 1.125rem;
+      color: var(--text-secondary);
+      max-width: 40rem;
+      line-height: 1.6;
+      margin-bottom: 1.5rem;
+    }
+
+    .project-hero__tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .project-hero__cover {
+      margin-top: 2.5rem;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+    }
+
+    .project-hero__cover img {
+      width: 100%;
+      display: block;
+    }
+
+    /* Content sections */
+    .project-section {
+      padding: 4rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .project-section__label {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+    }
+
+    .project-section__title {
+      font-family: var(--font-heading);
+      font-size: clamp(1.25rem, 3vw, 1.75rem);
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      margin-bottom: 1.5rem;
+    }
+
+    .project-text {
+      font-size: 1rem;
+      color: var(--text-secondary);
+      line-height: 1.85;
+      max-width: 48rem;
+    }
+
+    .project-text p + p {
+      margin-top: 1rem;
+    }
+
+    .project-text ul {
+      list-style: none;
+      margin-top: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .project-text ul li {
+      position: relative;
+      padding-left: 1.25rem;
+      line-height: 1.7;
+    }
+
+    .project-text ul li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0.6rem;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    /* Formula box */
+    .formula-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1.5rem 2rem;
+      margin: 1.5rem 0;
+      font-family: 'Space Grotesk', monospace;
+      font-size: 1rem;
+      color: var(--text-primary);
+      overflow-x: auto;
+    }
+
+    .formula-box .formula-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+      margin-bottom: 0.75rem;
+      display: block;
+    }
+
+    /* Results gallery */
+    .results-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+      margin-top: 1.5rem;
+    }
+
+    .result-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+
+    .result-item:hover {
+      border-color: var(--border-accent);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.06);
+    }
+
+    .result-item img {
+      width: 100%;
+      display: block;
+    }
+
+    .result-item__caption {
+      padding: 1rem 1.5rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .result-item__title {
+      font-family: var(--font-heading);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      margin-bottom: 0.35rem;
+    }
+
+    .result-item__desc {
+      font-size: 0.8125rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    /* Design parameters table */
+    .params-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 1.5rem;
+      font-size: 0.9375rem;
+    }
+
+    .params-table th,
+    .params-table td {
+      text-align: left;
+      padding: 0.875rem 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .params-table th {
+      font-weight: 600;
+      color: var(--text-primary);
+      background: var(--bg-surface);
+      font-size: 0.8125rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .params-table td {
+      color: var(--text-secondary);
+    }
+
+    .params-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Back to portfolio link in footer */
+    .project-footer {
+      padding: 3rem 0;
+      text-align: center;
+    }
+
+    @media (max-width: 768px) {
+      .project-section {
+        padding: 3rem 0;
+      }
+
+      .formula-box {
+        padding: 1rem 1.25rem;
+        font-size: 0.875rem;
+      }
+
+      .params-table th,
+      .params-table td {
+        padding: 0.625rem 0.75rem;
+        font-size: 0.8125rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ═══════════════ NAVIGATION ═══════════════ -->
+  <header class="navbar" id="navbar">
+    <div class="navbar__inner">
+      <a href="index.html" class="navbar__brand">SK<span class="brand-dot">.</span></a>
+      <nav class="navbar__links" id="navLinks">
+        <a href="index.html#about" class="nav-link">About</a>
+        <a href="index.html#works" class="nav-link">Selected Works</a>
+        <a href="index.html#experience" class="nav-link">Experience</a>
+        <a href="index.html#activities" class="nav-link">Activities</a>
+        <a href="index.html#achievements" class="nav-link">Achievements</a>
+        <a href="index.html#contact" class="nav-link">Contact</a>
+      </nav>
+      <a href="https://drive.google.com/drive/folders/12ZV4p2s_qCxmDixF6X9loHOYwlspe9ma?usp=sharing" target="_blank" rel="noopener noreferrer" class="btn btn--sm btn--accent navbar__cta">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+        Resume
+      </a>
+      <button class="hamburger" id="hamburger" aria-label="Toggle navigation menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ═══════════════ PROJECT HERO ═══════════════ -->
+  <section class="project-hero">
+    <div class="container">
+      <a href="index.html#works" class="project-hero__back">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        Back to Selected Works
+      </a>
+      <h1 class="project-hero__title">Microstrip Patch Antenna with Inset Feed Line</h1>
+      <p class="project-hero__tagline">Planar patch antenna designed and optimized with an inset microstrip feed for Wi-Fi / ISM band resonance at 2.4 GHz.</p>
+      <div class="project-hero__tags">
+        <span class="tag">Patch Antenna</span>
+        <span class="tag">Inset Feed</span>
+        <span class="tag">Planar Antennas</span>
+        <span class="tag">Impedance Matching</span>
+        <span class="tag">CST Studio Suite</span>
+      </div>
+      <div class="project-hero__cover">
+        <img src="image folder/patch_inset.png" alt="3D model of Inset Feed Microstrip Patch Antenna in CST Studio Suite" />
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ OVERVIEW ═══════════════ -->
+  <section class="project-section">
+    <div class="container">
+      <span class="project-section__label">Overview</span>
+      <h2 class="project-section__title">Project Objective</h2>
+      <div class="project-text">
+        <p>The objective of this project was to design, optimize, and simulate a <strong>planar microstrip patch antenna with an inset feed line</strong> operating in the Wi-Fi / ISM band centered at approximately <strong>2.4 GHz</strong>. Due to their flat profile, low cost, and ease of integration into printed circuit boards, microstrip patch antennas are critical components in wireless communication systems, routers, and mobile devices.</p>
+        <p>A major design challenge in patch antennas is matching the high input impedance (typically 200–300 Ω at the patch edge) with the standard 50 Ω feed line reference impedance. In this project, an <strong>inset feed structure</strong> was implemented and simulated in <strong>CST Studio Suite</strong>. The design was validated through parametric solvers, evaluating S-parameters ($S_{11}$), VSWR, power distributions, port admittance ($Y_{11}$), and radiation efficiency metrics.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ THEORY ═══════════════ -->
+  <section class="project-section">
+    <div class="container">
+      <span class="project-section__label">Theory</span>
+      <h2 class="project-section__title">Patch Antenna Design &amp; Inset Matching Equations</h2>
+      <div class="project-text">
+        <p>A basic microstrip patch antenna consists of a radiating metallic patch on one side of a dielectric substrate and a continuous ground plane on the other. The patch length ($L$) is roughly a half-wavelength ($\lambda/2$) inside the dielectric substrate, establishing a cavity resonator that radiates EM waves primarily from its slot edges.</p>
+
+        <p>The antenna's physical dimensions—width ($W$) and length ($L$)—are calculated using standard transmission line model equations based on the design frequency ($f_r$) and substrate characteristics ($\varepsilon_r$, $h$).</p>
+
+        <div class="formula-box">
+          <span class="formula-label">Patch Width (W)</span>
+          W = (v₀ / 2fᵣ) × √[2 / (εᵣ + 1)]
+        </div>
+
+        <p>Where $v_0$ is the speed of light in free space. The effective dielectric constant ($\varepsilon_{\text{eff}}$) accounts for the fringing fields extending into the air space above the substrate.</p>
+
+        <div class="formula-box">
+          <span class="formula-label">Effective Dielectric Constant (ε_eff)</span>
+          ε_eff = (εᵣ + 1)/2 + (εᵣ − 1)/2 × [1 / √(1 + 12h/W)]
+        </div>
+
+        <div class="formula-box">
+          <span class="formula-label">Effective Patch Length (L_eff) &amp; Fringing Extension (ΔL)</span>
+          L_eff = v₀ / [2fᵣ × √ε_eff]<br/>
+          ΔL = 0.412h × [(ε_eff + 0.3)(W/h + 0.264)] / [(ε_eff − 0.258)(W/h + 0.8)]
+        </div>
+
+        <p>The physical length ($L$) of the patch is then given by: $L = L_{\text{eff}} - 2\Delta L$.</p>
+
+        <p><strong>Inset Feed Matching:</strong> The input resistance is highest at the edges ($y=0$ or $y=L$) and drops to zero at the center of the patch. To connect a 50 Ω transmission line without using an external transformer, we recess the feed point into the patch by an inset distance ($y_0$). The input impedance $Z_{\text{in}}$ at depth $y_0$ is expressed as:</p>
+
+        <div class="formula-box">
+          <span class="formula-label">Inset Feed Input Impedance Equation</span>
+          Zᵢₙ(y₀) = Zᵢₙ(0) × cos²(π × y₀ / L)
+        </div>
+
+        <p>Where $Z_{\text{in}}(0)$ is the edge input impedance. By solving for $y_0$ when $Z_{\text{in}}(y_0) = 50\ \Omega$, we can match the antenna perfectly to a standard coaxial or microstrip transmission line.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ DESIGN PARAMETERS ═══════════════ -->
+  <section class="project-section">
+    <div class="container">
+      <span class="project-section__label">Design</span>
+      <h2 class="project-section__title">Antenna Design Parameters</h2>
+      <div class="project-text">
+        <p>The optimized physical design parameters implemented in the CST full-wave simulator are detailed below. An FR-4 substrate with a thickness of 1.6 mm was utilized.</p>
+      </div>
+      <table class="params-table">
+        <thead>
+          <tr>
+            <th>Parameter</th>
+            <th>Value / Dimension</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Target Resonant Frequency ($f_r$)</td><td>2.4 GHz</td></tr>
+          <tr><td>Substrate Material</td><td>FR-4 (Lossy)</td></tr>
+          <tr><td>Dielectric Constant ($\varepsilon_r$)</td><td>4.3</td></tr>
+          <tr><td>Substrate Thickness ($h$)</td><td>1.6 mm</td></tr>
+          <tr><td>Conductor Layer Thickness ($t$)</td><td>0.035 mm</td></tr>
+          <tr><td>Patch Width ($W$)</td><td>~38.0 mm</td></tr>
+          <tr><td>Patch Length ($L$)</td><td>~29.4 mm</td></tr>
+          <tr><td>Inset Depth ($y_0$)</td><td>~9.2 mm (optimized via sweeps)</td></tr>
+          <tr><td>Feed Line Width ($w_f$)</td><td>3.13 mm (corresponds to 50 Ω line)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ═══════════════ SIMULATION RESULTS ═══════════════ -->
+  <section class="project-section">
+    <div class="container">
+      <span class="project-section__label">Results</span>
+      <h2 class="project-section__title">Simulation Results &amp; Analysis</h2>
+      <div class="project-text">
+        <p>Simulations conducted in the CST transient solver show successful tuning and impedance matching in the target Wi-Fi band, validating the inset feed theory.</p>
+      </div>
+
+      <div class="results-grid">
+
+        <div class="result-item">
+          <img src="image folder/patch_s_parameters.png" alt="S-Parameters (Magnitude) of Inset Feed Patch Antenna" />
+          <div class="result-item__caption">
+            <h3 class="result-item__title">S-Parameters (Magnitude) - S₁₁ Reflection Coefficient</h3>
+            <p class="result-item__desc">The reflection coefficient S₁₁ exhibits a sharp resonance dip at <strong>2.37 GHz</strong>, reaching <strong>−28.9 dB</strong>. A return loss below −10 dB indicates a successful impedance match, while −28.9 dB demonstrates that over 99.8% of the input power is successfully accepted by the antenna structure at resonance.</p>
+          </div>
+        </div>
+
+        <div class="result-item">
+          <img src="image folder/patch_vswr.png" alt="Voltage Standing Wave Ratio (VSWR) of Inset Feed Patch Antenna" />
+          <div class="result-item__caption">
+            <h3 class="result-item__title">Voltage Standing Wave Ratio (VSWR)</h3>
+            <p class="result-item__desc">Consistent with the S₁₁ graph, the VSWR drops to a near-ideal value of <strong>1.07</strong> at 2.37 GHz. This confirms that reflection effects along the transmission line are minimal at the design frequency, preventing standing wave losses and ensuring stable power delivery.</p>
+          </div>
+        </div>
+
+        <div class="result-item">
+          <img src="image folder/patch_power.png" alt="Power Distribution (Real Part) in Watts" />
+          <div class="result-item__caption">
+            <h3 class="result-item__title">Power Distribution &amp; Dissipation Analysis</h3>
+            <p class="result-item__desc">The power analysis shows how stimulated energy propagates. The accepted power (orange curve) reaches its peak of 0.5 W (matching the full stimulated power) at the resonant frequency of 2.37 GHz, corresponding to a near-zero outgoing power through the ports. Dielectric losses (red) and metal losses (green) remain low, though dielectric losses in FR-4 account for the primary dissipation source.</p>
+          </div>
+        </div>
+
+        <div class="result-item">
+          <img src="image folder/patch_y_parameters.png" alt="Y-Parameters (Magnitude) of Inset Feed Patch Antenna" />
+          <div class="result-item__caption">
+            <h3 class="result-item__title">Y-Parameters (Port Admittance)</h3>
+            <p class="result-item__desc">The port admittance Y₁₁ magnitude plot exhibits a prominent peak at resonance (~2.33 GHz). The peak in admittance indicates maximum current flow at the feed point for a given voltage excitation, validating the resonant behavior of the patch cavity at the target operating frequency.</p>
+          </div>
+        </div>
+
+        <div class="result-item">
+          <img src="image folder/patch_efficiencies.png" alt="Radiation and Total Efficiencies of Inset Feed Patch Antenna" />
+          <div class="result-item__caption">
+            <h3 class="result-item__title">Radiation and Total Efficiencies</h3>
+            <p class="result-item__desc">The radiation efficiency peaks at approximately <strong>−8.2 dB</strong> (around 15%) at 2.0 GHz and remains stable near <strong>−10 dB</strong> at the 2.4 GHz band. This radiation efficiency is standard for patch structures implemented on lossy FR-4 substrates (due to the substrate's high loss tangent of 0.025). Total efficiency drops off-resonance due to impedance mismatch, but peaks at <strong>−17 dB</strong> at resonance, verifying the frequency-selective response of the patch resonator.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ CONCLUSION ═══════════════ -->
+  <section class="project-section">
+    <div class="container">
+      <span class="project-section__label">Conclusion</span>
+      <h2 class="project-section__title">Key Takeaways</h2>
+      <div class="project-text">
+        <ul>
+          <li>The microstrip patch antenna was successfully designed and matched to <strong>50&nbsp;Ω</strong> using an inset feedline.</li>
+          <li>Optimized dimensions yielded a resonance frequency at <strong>2.37&nbsp;GHz</strong>, fitting Wi-Fi/Bluetooth applications.</li>
+          <li>Impedance matching was validated by a return loss ($S_{11}$) of <strong>−28.9&nbsp;dB</strong> and a VSWR of <strong>1.07</strong> at resonance.</li>
+          <li>Power accepted by the structure peaks at exactly the resonance frequency, minimizing reflections.</li>
+          <li>Radiation performance evaluation highlights the impact of lossy substrates like FR-4 ($\tan \delta = 0.025$) on overall antenna efficiency, laying the groundwork for transition to low-loss materials (like Rogers RT/duroid) in high-efficiency designs.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ FOOTER ═══════════════ -->
+  <div class="project-footer">
+    <div class="container">
+      <a href="index.html#works" class="btn btn--outline">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        Back to All Projects
+      </a>
+    </div>
+  </div>
+
+  <footer class="footer" id="contact">
+    <div class="container">
+      <div class="footer__content" style="margin-bottom: 2.5rem; text-align: center;">
+        <p style="font-size: 0.9375rem; color: var(--text-muted); margin-bottom: 1rem;">Get in touch for RF engineering queries or project collaborations</p>
+        <a href="mailto:arti9453k@gmail.com" class="btn btn--outline">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+          arti9453k@gmail.com
+        </a>
+      </div>
+      <div class="footer__bottom">
+        <p>&copy; 2026 Shivansh Khanna | Designed &amp; Developed with Precision.</p>
+        <button class="back-to-top" id="backToTop" aria-label="Back to top">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Minimal JS for project detail page
+    (function () {
+      'use strict';
+      const navbar = document.getElementById('navbar');
+      const hamburger = document.getElementById('hamburger');
+      const navLinks = document.getElementById('navLinks');
+      const backToTop = document.getElementById('backToTop');
+
+      const overlay = document.createElement('div');
+      overlay.classList.add('nav-overlay');
+      document.body.appendChild(overlay);
+
+      function toggleMenu() {
+        const isOpen = hamburger.classList.toggle('open');
+        navLinks.classList.toggle('open', isOpen);
+        overlay.classList.toggle('active', isOpen);
+        document.body.style.overflow = isOpen ? 'hidden' : '';
+      }
+      function closeMenu() {
+        hamburger.classList.remove('open');
+        navLinks.classList.remove('open');
+        overlay.classList.remove('active');
+        document.body.style.overflow = '';
+      }
+      hamburger.addEventListener('click', toggleMenu);
+      overlay.addEventListener('click', closeMenu);
+      navLinks.querySelectorAll('.nav-link').forEach(l => l.addEventListener('click', closeMenu));
+
+      window.addEventListener('scroll', () => {
+        navbar.classList.toggle('scrolled', window.scrollY > 50);
+      });
+
+      if (backToTop) {
+        backToTop.addEventListener('click', () => {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

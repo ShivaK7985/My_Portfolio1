@@ -1,0 +1,5 @@
+git-portable.zip
+git-portable/
+.gemini/
+.agents/
+*.log

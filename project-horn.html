@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>X-Band Pyramidal Horn Antenna — Shivansh Khanna</title>
+  <meta name="description" content="Detailed project study on the design, simulation, and wideband optimization of an X-band (8-12 GHz) pyramidal horn antenna using CST Studio Suite." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    /* ── Project Detail Page Specific Styles ── */
+    .project-hero {
+      padding: calc(var(--nav-height) + 3rem) 0 3rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .project-hero__back {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-bottom: 2rem;
+      transition: color var(--transition);
+    }
+
+    .project-hero__back:hover {
+      color: var(--text-primary);
+    }
+
+    .project-hero__title {
+      font-family: var(--font-heading);
+      font-size: clamp(1.75rem, 4vw, 2.75rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      margin-bottom: 0.75rem;
+    }
+
+    .project-hero__tagline {
+      font-size: 1.125rem;
+      color: var(--text-secondary);
+      max-width: 40rem;
+      line-height: 1.6;
+      margin-bottom: 1.5rem;
+    }
+
+    .project-hero__tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .project-hero__cover {
+      margin-top: 2.5rem;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+    }
+
+    .project-hero__cover img {
+      width: 100%;
+      display: block;
+    }
+
+    /* Content sections */
+    .project-section {
+      padding: 4rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .project-section__label {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+    }
+
+    .project-section__title {
+      font-family: var(--font-heading);
+      font-size: clamp(1.25rem, 3vw, 1.75rem);
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      margin-bottom: 1.5rem;
+    }
+
+    .project-text {
+      font-size: 1rem;
+      color: var(--text-secondary);
+      line-height: 1.85;
+      max-width: 48rem;
+    }
+
+    .project-text p + p {
+      margin-top: 1rem;
+    }
+
+    .project-text ul {
+      list-style: none;
+      margin-top: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .project-text ul li {
+      position: relative;
+      padding-left: 1.25rem;
+      line-height: 1.7;
+    }
+
+    .project-text ul li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0.6rem;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    /* Formula box */
+    .formula-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1.5rem 2rem;
+      margin: 1.5rem 0;
+      font-family: 'Space Grotesk', monospace;
+      font-size: 1rem;
+      color: var(--text-primary);
+      overflow-x: auto;
+    }
+
+    .formula-box .formula-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+      margin-bottom: 0.75rem;
+      display: block;
+    }
+
+    /* Results gallery */
+    .results-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+      margin-top: 1.5rem;
+    }
+
+    .result-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+
+    .result-item:hover {
+      border-color: var(--border-accent);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.06);
+    }
+
+    .result-item img {
+      width: 100%;
+      display: block;
+    }
+
+    .result-item__caption {
+      padding: 1rem 1.5rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .result-item__title {
+      font-family: var(--font-heading);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      margin-bottom: 0.35rem;
+    }
+
+    .result-item__desc {
+      font-size: 0.8125rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    /* Design parameters table */
+    .params-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 1.5rem;
+      font-size: 0.9375rem;
+    }
+
+    .params-table th,
+    .params-table td {
+      text-align: left;
+      padding: 0.875rem 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .params-table th {
+      font-weight: 600;
+      color: var(--text-primary);
+      background: var(--bg-surface);
+      font-size: 0.8125rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .params-table td {
+      color: var(--text-secondary);
+    }
+
+    .params-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Back to portfolio link in footer */
+    .project-footer {
+      padding: 3rem 0;
+      text-align: center;
+    }
+
+    @media (max-width: 768px) {
+      .project-section {
+        padding: 3rem 0;
+      }
+
+      .formula-box {
+        padding: 1rem 1.25rem;
+        font-size: 0.875rem;
+      }
+
+      .params-table th,
+      .params-table td {
+        padding: 0.625rem 0.75rem;
+        font-size: 0.8125rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ═══════════════ NAVIGATION ═══════════════ -->
+  <header class="navbar" id="navbar">
+    <div class="navbar__inner">
+      <a href="index.html" class="navbar__brand">SK<span class="brand-dot">.</span></a>
+      <nav class="navbar__links" id="navLinks">
+        <a href="index.html#about" class="nav-link">About</a>
+        <a href="index.html#works" class="nav-link">Selected Works</a>
+        <a href="index.html#experience" class="nav-link">Experience</a>
+        <a href="index.html#activities" class="nav-link">Activities</a>
+        <a href="index.html#achievements" class="nav-link">Achievements</a>
+        <a href="index.html#contact" class="nav-link">Contact</a>
+      </nav>
+      <a href="https://drive.google.com/drive/folders/12ZV4p2s_qCxmDixF6X9loHOYwlspe9ma?usp=sharing" target="_blank" rel="noopener noreferrer" class="btn btn--sm btn--accent navbar__cta">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+        Resume
+      </a>
+      <button class="hamburger" id="hamburger" aria-label="Toggle navigation menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ═══════════════ PROJECT HERO ═══════════════ -->
+  <section class="project-hero">
+    <div class="container">
+      <a href="index.html#works" class="project-hero__back">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        Back to Selected Works
+      </a>
+      <h1 class="project-hero__title">X-Band Pyramidal Horn Antenna</h1>
+      <p class="project-hero__tagline">High-gain, directive aperture antenna designed to operate over the X-band (8–12 GHz) spectrum for radar and satellite applications.</p>
+      <div class="project-hero__tags">
+        <span class="tag">X-Band (8-12 GHz)</span>
+        <span class="tag">Horn Antenna</span>
+        <span class="tag">Waveguide Feed</span>
+        <span class="tag">High-Gain Aperture</span>
+        <span class="tag">CST Studio Suite</span>
+      </div>
+      <div class="project-hero__cover">
+        <img src="image folder/horn.png" alt="3D model of Pyramidal Horn Antenna in CST Studio Suite" />
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ OVERVIEW ═══════════════ -->
+  <section class="project-section">
+    <div class="container">
+      <span class="project-section__label">Overview</span>
+      <h2 class="project-section__title">Project Objective</h2>
+      <div class="project-text">
+        <p>The objective of this project was to design, optimize, and simulate a <strong>pyramidal horn antenna</strong> operating across the complete <strong>X-band frequency range (8.0 to 12.0 GHz)</strong>. Pyramidal horn antennas are standard aperture antennas widely used in radar, satellite communication ground stations, and measurement calibration systems due to their high gain, stable phase center, wide bandwidth, and high power-handling capability.</p>
+        <p>Using <strong>CST Studio Suite</strong>, the antenna's geometry was modeled with a WR-90 waveguide feed and flared out in both the E-plane and H-plane. The wideband performance was validated by simulating and analyzing S-parameters ($S_{11}$), Voltage Standing Wave Ratio (VSWR), transient field energy decay, active power distributions, and radiation efficiency profiles.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ THEORY ═══════════════ -->
+  <section class="project-section">
+    <div class="container">
+      <span class="project-section__label">Theory</span>
+      <h2 class="project-section__title">Pyramidal Horn Design &amp; Flares</h2>
+      <div class="project-text">
+        <p>A pyramidal horn antenna is a rectangular waveguide that flares out exponentially or linearly in both the E-plane (electric field direction) and the H-plane (magnetic field direction). This gradual transition matches the waveguide's characteristic impedance ($\approx 377\ \Omega$) to the free space impedance, establishing a large aperture that concentrates energy into a narrow directive beam.</p>
+
+        <p>To design an optimum gain pyramidal horn, the aperture dimensions ($a_1$ in the H-plane and $b_1$ in the E-plane) are calculated based on the center operating frequency ($f_0 \approx 10\text{ GHz}$, wavelength $\lambda_0 \approx 30\text{ mm}$) and the waveguide feeding dimensions ($a \times b$ corresponding to a WR-90 waveguide).</p>
+
+        <div class="formula-box">
+          <span class="formula-label">Optimum Aperture Dimensions for Target Gain (G)</span>
+          a₁ ≈ √[3λ₀ × R_H] &nbsp;|&nbsp; b₁ ≈ √[2.1λ₀ × R_E]
+        </div>
+
+        <p>Where $R_E$ and $R_H$ are the slant lengths in the E-plane and H-plane. The flare angles must be carefully calculated so that the quadratic phase error across the horn mouth remains below the limits: $0.25\lambda$ in the E-plane and $0.4\lambda$ in the H-plane to avoid phase cancellations and gain degradation.</p>
+
+        <div class="formula-box">
+          <span class="formula-label">E-plane and H-plane Slant Length Phase Conditions</span>
+          s_E = b₁² / 8λ₀ &nbsp;|&nbsp; s_H = a₁² / 8λ₀
+        </div>
+
+        <p>Aperture efficiency and radiation patterns are optimized by managing these dimensions to ensure uniform phase distribution at the horn mouth, resulting in a highly directive main lobe with minimized side lobe levels (SLL).</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ DESIGN PARAMETERS ═══════════════ -->
+  <section class="project-section">
+    <div class="container">
+      <span class="project-section__label">Design</span>
+      <h2 class="project-section__title">Design Specifications</h2>
+      <div class="project-text">
+        <p>The pyramidal horn is fed by a rectangular WR-90 waveguide, which supports the dominant $TE_{10}$ propagation mode in the X-band. The design parameters evaluated in the transient simulator are detailed below.</p>
+      </div>
+      <table class="params-table">
+        <thead>
+          <tr>
+            <th>Parameter</th>
+            <th>Value / Standard Spec</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Frequency Range</td><td>8.0 – 12.0 GHz (X-Band)</td></tr>
+          <tr><td>Feeding Waveguide</td><td>WR-90 Rectangular Waveguide</td></tr>
+          <tr><td>Waveguide Width ($a$)</td><td>22.86 mm (0.900 in)</td></tr>
+          <tr><td>Waveguide Height ($b$)</td><td>10.16 mm (0.400 in)</td></tr>
+          <tr><td>Aperture Width ($a_1$)</td><td>~100 mm (optimum gain flare)</td></tr>
+          <tr><td>Aperture Height ($b_1$)</td><td>~75 mm</td></tr>
+          <tr><td>Horn Length ($L_h$)</td><td>~150 mm</td></tr>
+          <tr><td>Conductor Material</td><td>PEC / Copper (losses minimized)</td></tr>
+          <tr><td>Excitation Mode</td><td>Waveguide Port ($TE_{10}$ mode)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ═══════════════ SIMULATION RESULTS ═══════════════ -->
+  <section class="project-section">
+    <div class="container">
+      <span class="project-section__label">Results</span>
+      <h2 class="project-section__title">Simulation Results &amp; Analysis</h2>
+      <div class="project-text">
+        <p>Simulations performed in CST Studio Suite validate wideband impedance matching and high-efficiency radiation characteristics across the X-band.</p>
+      </div>
+
+      <div class="results-grid">
+
+        <div class="result-item">
+          <img src="image folder/horn_s_parameters.png" alt="S-Parameters (Magnitude) of X-Band Pyramidal Horn Antenna" />
+          <div class="result-item__caption">
+            <h3 class="result-item__title">S-Parameters (Magnitude) - Wideband S₁₁</h3>
+            <p class="result-item__desc">The reflection coefficient S₁₁ remains below <strong>−20 dB</strong> across the entire 8.0–12.0 GHz band. A maximum return loss dip of <strong>−47.0 dB</strong> occurs at 10.5 GHz. This wide bandwidth behavior is characteristic of flared waveguide antennas, indicating that reflections are negligible across the complete band.</p>
+          </div>
+        </div>
+
+        <div class="result-item">
+          <img src="image folder/horn_vswr.png" alt="Voltage Standing Wave Ratio (VSWR) of X-Band Pyramidal Horn Antenna" />
+          <div class="result-item__caption">
+            <h3 class="result-item__title">Voltage Standing Wave Ratio (VSWR)</h3>
+            <p class="result-item__desc">The VSWR is maintained below <strong>1.23</strong> across the entire X-band, dipping to a near-ideal value of <strong>1.01</strong> at 10.5 GHz. This extremely low VSWR guarantees high-efficiency power delivery and stable impedance behavior under transmitter conditions.</p>
+          </div>
+        </div>
+
+        <div class="result-item">
+          <img src="image folder/horn_power.png" alt="Power Distribution (Real Part) in Watts" />
+          <div class="result-item__caption">
+            <h3 class="result-item__title">Power Allocation and Outflow</h3>
+            <p class="result-item__desc">The power plot shows how stimulated energy (orange, 0.5 W) propagates. The power accepted (red) matches the input 0.5 W across the band due to minimal reflections. Crucially, the power radiated (blue curve) closely tracks the accepted power at <strong>0.45 W to 0.49 W</strong>. Outgoing power to port (green) is 0 W, confirming successful forward radiation.</p>
+          </div>
+        </div>
+
+        <div class="result-item">
+          <img src="image folder/horn_efficiencies.png" alt="Radiation and Total Efficiencies of X-Band Pyramidal Horn Antenna" />
+          <div class="result-item__caption">
+            <h3 class="result-item__title">Radiation and Total Efficiencies</h3>
+            <p class="result-item__desc">The efficiency curves confirm excellent performance. The radiation efficiency (red) and total efficiency (green) curves overlap almost perfectly, varying from <strong>−0.1 dB</strong> (approx. 98% efficiency) at 8.0 GHz to <strong>−0.6 dB</strong> (approx. 87% efficiency) at 12.0 GHz. This demonstrates the superior radiation mechanism of waveguide-based horns compared to planar antennas, as dielectric loss is absent in air-filled horns.</p>
+          </div>
+        </div>
+
+        <div class="result-item">
+          <img src="image folder/horn_field_energy.png" alt="Field Energy (Magnitude) Decay Over Time" />
+          <div class="result-item__caption">
+            <h3 class="result-item__title">Transient Field Energy Decay</h3>
+            <p class="result-item__desc">The transient field energy stored in the simulation domain rises as the wave excitation enters the waveguide port, peaking near 1.2 ns. It then decays rapidly and smoothly down to below <strong>−40 dB</strong> within 3.3 ns. This fast decay profile verifies that energy is radiated out of the open horn aperture without trapping, and confirms excellent solver convergence.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ CONCLUSION ═══════════════ -->
+  <section class="project-section">
+    <div class="container">
+      <span class="project-section__label">Conclusion</span>
+      <h2 class="project-section__title">Key Takeaways</h2>
+      <div class="project-text">
+        <ul>
+          <li>Designed a wideband pyramidal horn antenna matched across the <strong>8–12&nbsp;GHz</strong> X-band spectrum.</li>
+          <li>Achieved S₁₁ reflection levels below <strong>−20&nbsp;dB</strong> and VSWR below <strong>1.23</strong> across the complete operating band.</li>
+          <li>Optimum matching peaked at 10.5 GHz, yielding an S₁₁ return loss of <strong>−47.0&nbsp;dB</strong> and VSWR of <strong>1.01</strong>.</li>
+          <li>Validated an extremely high radiation efficiency peaking at <strong>98%</strong>, illustrating the high-efficiency benefit of copper/metallic horn apertures.</li>
+          <li>This wideband high-gain horn serves as a reliable feed antenna for reflector antennas, or as a reference standard in calibration measurement labs.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ FOOTER ═══════════════ -->
+  <div class="project-footer">
+    <div class="container">
+      <a href="index.html#works" class="btn btn--outline">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        Back to All Projects
+      </a>
+    </div>
+  </div>
+
+  <footer class="footer" id="contact">
+    <div class="container">
+      <div class="footer__content" style="margin-bottom: 2.5rem; text-align: center;">
+        <p style="font-size: 0.9375rem; color: var(--text-muted); margin-bottom: 1rem;">Get in touch for RF engineering queries or project collaborations</p>
+        <a href="mailto:arti9453k@gmail.com" class="btn btn--outline">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+          arti9453k@gmail.com
+        </a>
+      </div>
+      <div class="footer__bottom">
+        <p>&copy; 2026 Shivansh Khanna | Designed &amp; Developed with Precision.</p>
+        <button class="back-to-top" id="backToTop" aria-label="Back to top">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Minimal JS for project detail page
+    (function () {
+      'use strict';
+      const navbar = document.getElementById('navbar');
+      const hamburger = document.getElementById('hamburger');
+      const navLinks = document.getElementById('navLinks');
+      const backToTop = document.getElementById('backToTop');
+
+      const overlay = document.createElement('div');
+      overlay.classList.add('nav-overlay');
+      document.body.appendChild(overlay);
+
+      function toggleMenu() {
+        const isOpen = hamburger.classList.toggle('open');
+        navLinks.classList.toggle('open', isOpen);
+        overlay.classList.toggle('active', isOpen);
+        document.body.style.overflow = isOpen ? 'hidden' : '';
+      }
+      function closeMenu() {
+        hamburger.classList.remove('open');
+        navLinks.classList.remove('open');
+        overlay.classList.remove('active');
+        document.body.style.overflow = '';
+      }
+      hamburger.addEventListener('click', toggleMenu);
+      overlay.addEventListener('click', closeMenu);
+      navLinks.querySelectorAll('.nav-link').forEach(l => l.addEventListener('click', closeMenu));
+
+      window.addEventListener('scroll', () => {
+        navbar.classList.toggle('scrolled', window.scrollY > 50);
+      });
+
+      if (backToTop) {
+        backToTop.addEventListener('click', () => {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
