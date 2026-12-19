@@ -16,6 +16,8 @@ A premium, interactive personal portfolio website showcasing RF engineering desi
    - Probe-fed patch antenna optimized for sub-6 GHz / Wi-Fi 6 applications.
 4. **X-Band Pyramidal Horn Antenna**
    - High-gain directive aperture antenna (8–12 GHz) simulated in ANSYS HFSS.
+5. **CPW-Fed Wideband Circularly Polarized MIMO Antenna for X- and Ku-Band Applications**
+   - Two-port CPW-fed MIMO antenna (6.71–15.084 GHz, 9.13 GHz simulated bandwidth, ~23.41 dB isolation) simulated in Ansys HFSS.
 
 ## 💻 Running the Site Locally
 A lightweight static server is included. You can serve the project using PowerShell:

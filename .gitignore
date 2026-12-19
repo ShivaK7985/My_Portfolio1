@@ -1,5 +1,6 @@
 git-portable.zip
 git-portable/
+node_modules/
 .gemini/
 .agents/
 *.log

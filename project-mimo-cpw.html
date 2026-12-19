@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CPW-Fed Wideband Circularly Polarized MIMO Antenna — Shivansh Khanna</title>
+  <meta name="description" content="Major engineering project on the design and simulation of a two-port CPW-fed wideband circularly polarized MIMO antenna for X- and Ku-band applications using Ansys HFSS." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    /* ── Project Detail Page Specific Styles ── */
+    .project-hero {
+      padding: calc(var(--nav-height) + 3rem) 0 3rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .project-hero__back {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-bottom: 2rem;
+      transition: color var(--transition);
+    }
+
+    .project-hero__back:hover {
+      color: var(--text-primary);
+    }
+
+    .project-hero__title {
+      font-family: var(--font-heading);
+      font-size: clamp(1.75rem, 4vw, 2.75rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      margin-bottom: 0.75rem;
+    }
+
+    .project-hero__tagline {
+      font-size: 1.125rem;
+      color: var(--text-secondary);
+      max-width: 44rem;
+      line-height: 1.6;
+      margin-bottom: 1.5rem;
+    }
+
+    .project-hero__tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .project-hero__cover {
+      margin-top: 2.5rem;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #ffffff;
+    }
+
+    .project-hero__cover img {
+      width: 100%;
+      display: block;
+    }
+
+    /* Key Metrics Strip */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+
+    .metric-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1.25rem;
+    }
+
+    .metric-card__label {
+      display: block;
+      font-size: 0.6875rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 0.4rem;
+    }
+
+    .metric-card__value {
+      display: block;
+      font-family: var(--font-heading);
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.2;
+    }
+
+    .metric-card__sub {
+      display: block;
+      font-size: 0.8125rem;
+      color: var(--text-muted);
+      margin-top: 0.25rem;
+    }
+
+    /* Content sections */
+    .project-section {
+      padding: 4rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .project-section__label {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+    }
+
+    .project-section__title {
+      font-family: var(--font-heading);
+      font-size: clamp(1.25rem, 3vw, 1.75rem);
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      margin-bottom: 1.5rem;
+    }
+
+    .project-text {
+      font-size: 1rem;
+      color: var(--text-secondary);
+      line-height: 1.85;
+      max-width: 48rem;
+    }
+
+    .project-text p + p {
+      margin-top: 1rem;
+    }
+
+    .project-text ul {
+      list-style: none;
+      margin-top: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .project-text ul li {
+      position: relative;
+      padding-left: 1.25rem;
+      line-height: 1.7;
+    }
+
+    .project-text ul li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0.6rem;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    /* Formula box */
+    .formula-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1.5rem 2rem;
+      margin: 1.5rem 0;
+      font-family: 'Space Grotesk', monospace;
+      font-size: 1rem;
+      color: var(--text-primary);
+      overflow-x: auto;
+    }
+
+    .formula-box .formula-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+      margin-bottom: 0.75rem;
+      display: block;
+    }
+
+    /* Workflow steps */
+    .workflow-list {
+      list-style: none;
+      counter-reset: step;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+
+    .workflow-list li {
+      counter-increment: step;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1.25rem;
+    }
+
+    .workflow-list li::before {
+      content: '0' counter(step);
+      display: inline-block;
+      font-family: var(--font-heading);
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 0.08em;
+      margin-bottom: 0.5rem;
+    }
+
+    .workflow-list h3 {
+      font-family: var(--font-heading);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 0.35rem;
+    }
+
+    .workflow-list p {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    /* Results gallery */
+    .results-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+      margin-top: 1.5rem;
+    }
+
+    .result-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+
+    .result-item:hover {
+      border-color: var(--border-accent);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.06);
+    }
+
+    .result-item img {
+      width: 100%;
+      display: block;
+      background: #ffffff;
+    }
+
+    .result-item__caption {
+      padding: 1rem 1.5rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .result-item__title {
+      font-family: var(--font-heading);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      margin-bottom: 0.35rem;
+    }
+
+    .result-item__desc {
+      font-size: 0.8125rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    /* Design parameters table */
+    .params-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 1.5rem;
+      font-size: 0.9375rem;
+    }
+
+    .params-table th,
+    .params-table td {
+      text-align: left;
+      padding: 0.875rem 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .params-table th {
+      font-weight: 600;
+      color: var(--text-primary);
+      background: var(--bg-surface);
+      font-size: 0.8125rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .params-table td {
+      color: var(--text-secondary);
+    }
+
+    .params-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .sim-note {
+      font-size: 0.8125rem;
+      color: var(--text-muted);
+      margin-top: 0.875rem;
+      font-style: italic;
+    }
+
+    /* Back to portfolio link in footer */
+    .project-footer {
+      padding: 3rem 0;
+      text-align: center;
+    }
+
+    @media (max-width: 900px) {
+      .metrics-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .project-section {
+        padding: 3rem 0;
+      }
+
+      .formula-box {
+        padding: 1rem 1.25rem;
+        font-size: 0.875rem;
+      }
+
+      .params-table th,
+      .params-table td {
+        padding: 0.625rem 0.75rem;
+        font-size: 0.8125rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .metrics-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ═══════════════ NAVIGATION ═══════════════ -->
+  <header class="navbar" id="navbar">
+    <div class="navbar__inner">
+      <a href="index.html" class="navbar__brand">SK<span class="brand-dot">.</span></a>
+      <nav class="navbar__links" id="navLinks">
+        <a href="index.html#about" class="nav-link">About</a>
+        <a href="index.html#works" class="nav-link">Selected Works</a>
+        <a href="index.html#experience" class="nav-link">Experience</a>
+        <a href="index.html#activities" class="nav-link">Activities</a>
+        <a href="index.html#achievements" class="nav-link">Achievements</a>
+        <a href="index.html#contact" class="nav-link">Contact</a>
+      </nav>
+      <a href="https://drive.google.com/drive/folders/12ZV4p2s_qCxmDixF6X9loHOYwlspe9ma?usp=sharing" target="_blank" rel="noopener noreferrer" class="btn btn--sm btn--accent navbar__cta">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+        Resume
+      </a>
+      <button class="hamburger" id="hamburger" aria-label="Toggle navigation menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ═══════════════ PROJECT HERO ═══════════════ -->
+  <section class="project-hero">
+    <div class="container">
+      <a href="index.html#works" class="project-hero__back">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        Back to Selected Works
+      </a>
+      <h1 class="project-hero__title">Design and Simulation of a CPW-Fed Wideband Circularly Polarized MIMO Antenna for X- and Ku-Band Applications</h1>
+      <p class="project-hero__tagline">Major engineering project featuring a compact two-port coplanar waveguide (CPW)-fed wideband MIMO antenna with circular polarization around 12.73&nbsp;GHz and ~23.41&nbsp;dB inter-port isolation, simulated in Ansys HFSS.</p>
+      <div class="project-hero__tags">
+        <span class="tag">X- &amp; Ku-Band</span>
+        <span class="tag">Two-Port MIMO</span>
+        <span class="tag">CPW-Fed</span>
+        <span class="tag">Circular Polarization</span>
+        <span class="tag">Ansys HFSS</span>
+      </div>
+
+      <div class="metrics-grid">
+        <div class="metric-card">
+          <span class="metric-card__label">Impedance Bandwidth</span>
+          <span class="metric-card__value">9.13 GHz</span>
+          <span class="metric-card__sub">6.71 – 15.084 GHz (simulated)</span>
+        </div>
+        <div class="metric-card">
+          <span class="metric-card__label">CP Operating Frequency</span>
+          <span class="metric-card__value">12.73 GHz</span>
+          <span class="metric-card__sub">Circular polarization</span>
+        </div>
+        <div class="metric-card">
+          <span class="metric-card__label">Minimum S<sub>11</sub></span>
+          <span class="metric-card__value">−23 dB</span>
+          <span class="metric-card__sub">Around 12.73 GHz</span>
+        </div>
+        <div class="metric-card">
+          <span class="metric-card__label">Port Isolation</span>
+          <span class="metric-card__value">23.41 dB</span>
+          <span class="metric-card__sub">Approximate isolation</span>
+        </div>
+      </div>
+
+      <div class="project-hero__cover">
+        <img src="image folder/mimo_cpw.png" alt="Two-port CPW-fed wideband circularly polarized MIMO antenna geometry with labeled dimensions" />
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ OVERVIEW ═══════════════ -->
+  <section class="project-section">
+    <div class="container">
+      <span class="project-section__label">Overview</span>
+      <h2 class="project-section__title">Project Objective</h2>
+      <div class="project-text">
+        <p>This major engineering project focuses on designing and simulating a compact, <strong>two-port, coplanar waveguide (CPW)-fed wideband circularly polarized MIMO antenna</strong> for <strong>X-band and Ku-band</strong> applications. The primary objective is to achieve a wide impedance bandwidth, circular polarization, and sufficient isolation between the two antenna ports while maintaining desirable radiation characteristics.</p>
+        <p>The proposed antenna is simulated over a broad operating range from <strong>6.71&nbsp;GHz to 15.084&nbsp;GHz</strong>. Two radiating elements are arranged in a MIMO configuration with CPW feeding to achieve the required impedance matching and support planar integration.</p>
+        <ul>
+          <li>Design a compact two-port CPW-fed antenna structure.</li>
+          <li>Achieve wide impedance bandwidth covering portions of the X-band and Ku-band.</li>
+          <li>Investigate circular polarization characteristics around the desired operating frequency.</li>
+          <li>Improve isolation between the two antenna ports.</li>
+          <li>Analyze surface current distribution to understand the antenna's operating mechanism.</li>
+          <li>Evaluate MIMO performance using ECC, diversity gain (DG), TARC, and channel capacity loss (CCL).</li>
+          <li>Investigate radiation characteristics, including gain, efficiency, and far-field radiation patterns.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ DESIGN METHODOLOGY ═══════════════ -->
+  <section class="project-section">
+    <div class="container">
+      <span class="project-section__label">Methodology</span>
+      <h2 class="project-section__title">Design Workflow &amp; CP Generation</h2>
+      <div class="project-text">
+        <p>Coplanar waveguide (CPW) feeding places the signal trace and ground plane on the same surface of the substrate, simplifying planar integration and supporting wideband impedance matching. Geometrical asymmetry — including the extended circular section of radius <strong>R</strong> — is introduced to perturb current paths and produce orthogonal field components for circular polarization.</p>
+        <div class="formula-box">
+          <span class="formula-label">Circular Polarization Criterion</span>
+          Axial Ratio (AR) ≤ 3 dB at the target operating frequency (12.73 GHz)
+        </div>
+      </div>
+
+      <ol class="workflow-list">
+        <li>
+          <h3>Initial Antenna Configuration</h3>
+          <p>Establishing the planar antenna geometry and two-port MIMO arrangement.</p>
+        </li>
+        <li>
+          <h3>CPW Feeding Arrangement</h3>
+          <p>Developing the coplanar waveguide feed structure to excite the radiating elements.</p>
+        </li>
+        <li>
+          <h3>Wideband Optimization</h3>
+          <p>Modifying antenna geometry and studying its effect on impedance matching across the band.</p>
+        </li>
+        <li>
+          <h3>Circular Polarization Optimization</h3>
+          <p>Investigating geometrical asymmetry and the extended circular section (radius R) to improve axial-ratio performance.</p>
+        </li>
+        <li>
+          <h3>MIMO Integration</h3>
+          <p>Developing the two-port layout and optimizing inter-element isolation.</p>
+        </li>
+        <li>
+          <h3>Electromagnetic Simulation</h3>
+          <p>Evaluating S-parameters, surface currents, axial ratio, and radiation characteristics in Ansys HFSS.</p>
+        </li>
+        <li>
+          <h3>MIMO Performance Evaluation</h3>
+          <p>Studying ECC, diversity gain, TARC, and channel capacity loss.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ═══════════════ DESIGN PARAMETERS ═══════════════ -->
+  <section class="project-section">
+    <div class="container">
+      <span class="project-section__label">Specifications</span>
+      <h2 class="project-section__title">Technical Specifications &amp; Parametric Study</h2>
+      <div class="project-text">
+        <p>Key simulated performance metrics obtained in <strong>Ansys HFSS</strong> are summarized below. All values represent electromagnetic simulation results rather than measured or fabricated hardware data.</p>
+      </div>
+      <table class="params-table">
+        <thead>
+          <tr>
+            <th>Parameter</th>
+            <th>Simulated Result</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Antenna Configuration</td><td>Two-port MIMO</td></tr>
+          <tr><td>Feeding Technique</td><td>CPW-fed</td></tr>
+          <tr><td>Impedance Bandwidth Range</td><td>6.71 – 15.084 GHz</td></tr>
+          <tr><td>Reported Bandwidth</td><td>9.13 GHz</td></tr>
+          <tr><td>Minimum Reflection Coefficient (S<sub>11</sub>)</td><td>Approximately −23 dB</td></tr>
+          <tr><td>Frequency of Minimum S<sub>11</sub></td><td>12.73 GHz</td></tr>
+          <tr><td>CP Operating Frequency</td><td>12.73 GHz</td></tr>
+          <tr><td>Return Loss Near Upper Band</td><td>−19.23 dB at 15.05 GHz</td></tr>
+          <tr><td>Inter-Port Isolation</td><td>Approximately 23.41 dB</td></tr>
+          <tr><td>Simulation Software</td><td>Ansys HFSS</td></tr>
+        </tbody>
+      </table>
+      <p class="sim-note">Note: All values listed above are electromagnetic simulation results, not measured or fabricated results.</p>
+
+      <div class="project-text" style="margin-top: 2.5rem;">
+        <p><strong>Geometry Optimization — Extended Circular Section Radius (R):</strong> A parametric study was performed by varying the radius <strong>R</strong> of the extended circular section to examine its impact on impedance matching (S-parameters) and axial-ratio characteristics. Based on axial-ratio optimization, <strong>R = 4.4&nbsp;mm</strong> was identified as the preferred configuration.</p>
+      </div>
+      <table class="params-table">
+        <thead>
+          <tr>
+            <th>Parameter</th>
+            <th>Value Investigated</th>
+            <th>Selection Note</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Extended Circular Section Radius (R)</td><td>4.0 mm</td><td>Parametric comparison</td></tr>
+          <tr><td>Extended Circular Section Radius (R)</td><td>4.2 mm</td><td>Parametric comparison</td></tr>
+          <tr><td>Extended Circular Section Radius (R)</td><td><strong>4.4 mm</strong></td><td><strong>Preferred design (axial-ratio optimization)</strong></td></tr>
+          <tr><td>Extended Circular Section Radius (R)</td><td>4.6 mm</td><td>Parametric comparison</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ═══════════════ SIMULATION RESULTS ═══════════════ -->
+  <section class="project-section">
+    <div class="container">
+      <span class="project-section__label">Results</span>
+      <h2 class="project-section__title">Simulation Results &amp; Analysis</h2>
+      <div class="project-text">
+        <p>Electromagnetic simulations conducted in <strong>Ansys HFSS</strong> evaluate reflection coefficient (S<sub>11</sub>), port coupling (S<sub>12</sub>/S<sub>21</sub>), and axial-ratio behavior across the target X- and Ku-band spectrum.</p>
+      </div>
+
+      <div class="results-grid">
+
+        <div class="result-item">
+          <img src="image folder/mimo_cpw.png" alt="Two-port CPW-fed MIMO antenna geometry with labeled parameters L, W, R, L1–L8, W1–W11" />
+          <div class="result-item__caption">
+            <h3 class="result-item__title">Two-Port CPW-Fed MIMO Antenna Geometry</h3>
+            <p class="result-item__desc">Labeled schematic of the proposed planar two-port MIMO structure showing the CPW feedlines, asymmetric radiating elements, isolating ground arrangement, and the extended circular section of radius <strong>R</strong> (optimized at 4.4&nbsp;mm).</p>
+          </div>
+        </div>
+
+        <div class="result-item">
+          <img src="image folder/mimo_s_parameters.jpg" alt="Ansys HFSS S-Parameter plot showing dB(S(1,1)) and dB(S(1,2)) from 2 to 20 GHz" />
+          <div class="result-item__caption">
+            <h3 class="result-item__title">S-Parameter Analysis — Return Loss &amp; Port Isolation (Ansys HFSS)</h3>
+            <p class="result-item__desc">Simulated reflection coefficient (S<sub>11</sub>, red) and transmission coefficient (S<sub>12</sub>, green) across 2–20&nbsp;GHz. The antenna covers a wide simulated impedance band from <strong>6.71&nbsp;GHz to 15.084&nbsp;GHz</strong>, with minimum S<sub>11</sub> of approximately <strong>−23&nbsp;dB around 12.73&nbsp;GHz</strong>, return loss near <strong>−19.23&nbsp;dB at 15.05&nbsp;GHz</strong>, and approximately <strong>23.41&nbsp;dB</strong> inter-port isolation.</p>
+          </div>
+        </div>
+
+        <div class="result-item">
+          <img src="image folder/mimo_axial_ratio.jpg" alt="Ansys HFSS Axial Ratio plot showing dB(AxialRatioValue) from 2 to 20 GHz with marker at 12.73 GHz" />
+          <div class="result-item__caption">
+            <h3 class="result-item__title">Axial Ratio Analysis — Circular Polarization (Ansys HFSS)</h3>
+            <p class="result-item__desc">Simulated axial ratio versus frequency (2–20&nbsp;GHz, Phi = 0°, Theta = 0°) highlighting marker <strong>m1</strong> at <strong>12.73&nbsp;GHz</strong>, where circular polarization is evaluated against the conventional <strong>AR ≤ 3&nbsp;dB</strong> criterion.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ MIMO & EM ANALYSIS ═══════════════ -->
+  <section class="project-section">
+    <div class="container">
+      <span class="project-section__label">Evaluation</span>
+      <h2 class="project-section__title">Additional Electromagnetic &amp; MIMO Analyses</h2>
+      <div class="project-text">
+        <p>Beyond impedance matching, a two-port MIMO antenna requires evaluating inter-element coupling, diversity behavior, and radiating mechanisms. The following analyses were performed as part of the study:</p>
+        <ul>
+          <li><strong>Surface Current Distribution:</strong> Studied current distribution on the radiating elements at the circular-polarization operating frequency (12.73&nbsp;GHz) to understand the excitation mechanism and current behavior.</li>
+          <li><strong>Radiation Pattern Analysis:</strong> Investigated the antenna's far-field radiation characteristics and directional behavior.</li>
+          <li><strong>Radiation Efficiency &amp; Gain:</strong> Included as part of the antenna performance evaluation framework.</li>
+        </ul>
+      </div>
+
+      <table class="params-table">
+        <thead>
+          <tr>
+            <th>MIMO Metric</th>
+            <th>Purpose</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>ECC (Envelope Correlation Coefficient)</td><td>Measures correlation between the signals received by the two antenna elements.</td></tr>
+          <tr><td>Diversity Gain (DG)</td><td>Evaluates the potential diversity improvement offered by the MIMO antenna system.</td></tr>
+          <tr><td>TARC (Total Active Reflection Coefficient)</td><td>Evaluates total active reflection under simultaneous excitation of both antenna ports.</td></tr>
+          <tr><td>CCL (Channel Capacity Loss)</td><td>Estimates the reduction in MIMO channel capacity due to antenna-related effects.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ═══════════════ CONTRIBUTION & APPLICATIONS ═══════════════ -->
+  <section class="project-section">
+    <div class="container">
+      <span class="project-section__label">Role &amp; Scope</span>
+      <h2 class="project-section__title">Contribution &amp; Potential Applications</h2>
+      <div class="project-text">
+        <p><strong>Key Contributions:</strong></p>
+        <ul>
+          <li>Designed and simulated a two-port CPW-fed wideband MIMO antenna for X- and Ku-band applications using Ansys HFSS.</li>
+          <li>Developed the antenna geometry and conducted parametric studies on the extended circular section radius (R = 4.0–4.6&nbsp;mm).</li>
+          <li>Analyzed S-parameters, axial ratio, surface current distribution, and far-field radiation behavior.</li>
+          <li>Evaluated MIMO performance metrics (ECC, Diversity Gain, TARC, and CCL).</li>
+          <li>Interpreted electromagnetic simulation results for technical documentation and conference paper preparation.</li>
+        </ul>
+        <p style="margin-top: 1.5rem;"><strong>Potential Application Areas:</strong></p>
+        <ul>
+          <li>X-band and Ku-band wireless communication systems.</li>
+          <li>Satellite and microwave communication links.</li>
+          <li>Broadband wireless and circularly polarized antenna research.</li>
+          <li>Compact MIMO antenna systems.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ CONCLUSION ═══════════════ -->
+  <section class="project-section">
+    <div class="container">
+      <span class="project-section__label">Conclusion</span>
+      <h2 class="project-section__title">Key Takeaways</h2>
+      <div class="project-text">
+        <p>The project demonstrates the design and electromagnetic simulation of a two-port CPW-fed wideband circularly polarized MIMO antenna for X- and Ku-band applications, highlighting the role of geometry optimization, impedance matching, polarization control, and mutual coupling reduction.</p>
+        <ul>
+          <li>Achieved a simulated impedance bandwidth of <strong>9.13&nbsp;GHz</strong> spanning <strong>6.71–15.084&nbsp;GHz</strong>.</li>
+          <li>Obtained minimum S<sub>11</sub> of approximately <strong>−23&nbsp;dB</strong> around <strong>12.73&nbsp;GHz</strong> and <strong>−19.23&nbsp;dB</strong> at <strong>15.05&nbsp;GHz</strong>.</li>
+          <li>Investigated circular polarization around <strong>12.73&nbsp;GHz</strong> using axial-ratio analysis and parametric tuning (preferred <strong>R = 4.4&nbsp;mm</strong>).</li>
+          <li>Achieved approximately <strong>23.41&nbsp;dB</strong> inter-port isolation across the two-port MIMO configuration.</li>
+          <li>Evaluated MIMO diversity performance using <strong>ECC, Diversity Gain, TARC, and Channel Capacity Loss</strong>.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ FOOTER ═══════════════ -->
+  <div class="project-footer">
+    <div class="container">
+      <a href="index.html#works" class="btn btn--outline">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        Back to All Projects
+      </a>
+    </div>
+  </div>
+
+  <footer class="footer" id="contact">
+    <div class="container">
+      <div class="footer__content" style="margin-bottom: 2.5rem; text-align: center;">
+        <p style="font-size: 0.9375rem; color: var(--text-muted); margin-bottom: 1rem;">Get in touch for RF engineering queries or project collaborations</p>
+        <a href="mailto:arti9453k@gmail.com" class="btn btn--outline">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+          arti9453k@gmail.com
+        </a>
+      </div>
+      <div class="footer__bottom">
+        <p>&copy; 2026 Shivansh Khanna | Designed &amp; Developed with Precision.</p>
+        <button class="back-to-top" id="backToTop" aria-label="Back to top">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Minimal JS for project detail page
+    (function () {
+      'use strict';
+      const navbar = document.getElementById('navbar');
+      const hamburger = document.getElementById('hamburger');
+      const navLinks = document.getElementById('navLinks');
+      const backToTop = document.getElementById('backToTop');
+
+      const overlay = document.createElement('div');
+      overlay.classList.add('nav-overlay');
+      document.body.appendChild(overlay);
+
+      function toggleMenu() {
+        const isOpen = hamburger.classList.toggle('open');
+        navLinks.classList.toggle('open', isOpen);
+        overlay.classList.toggle('active', isOpen);
+        document.body.style.overflow = isOpen ? 'hidden' : '';
+      }
+      function closeMenu() {
+        hamburger.classList.remove('open');
+        navLinks.classList.remove('open');
+        overlay.classList.remove('active');
+        document.body.style.overflow = '';
+      }
+      hamburger.addEventListener('click', toggleMenu);
+      overlay.addEventListener('click', closeMenu);
+      navLinks.querySelectorAll('.nav-link').forEach(l => l.addEventListener('click', closeMenu));
+
+      window.addEventListener('scroll', () => {
+        navbar.classList.toggle('scrolled', window.scrollY > 50);
+      });
+
+      if (backToTop) {
+        backToTop.addEventListener('click', () => {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
